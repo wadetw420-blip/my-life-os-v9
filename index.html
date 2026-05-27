@@ -1459,7 +1459,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Mic
 }
 
 </style>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00e5ff">
 <!-- Dashboard v9.3 smart coach + stats + PWA layer. Supabase schema unchanged. -->
 </head>
@@ -3398,11 +3397,6 @@ function v93UpdateStatsDashboard(){
 })();
 
 // Register service worker only on deployed http(s), never on file:// testing.
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration skipped:', err));
-  });
-}
 
 v93RenderSmartCoach();
 v93UpdateStatsDashboard();
